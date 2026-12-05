@@ -1,19 +1,24 @@
+#include <unistd.h>
+
+#include "graphics.h"
+extern void delay(int);
+
 // Empty interrupt handler
 void handle_interrupt(unsigned _irq) {}
 
 int main() {
-    // Create a pointer called VGA that points to the drawing area
-    volatile char* VGA = (volatile char*)0x08000000;
+    for (int i = 0; i < 320; i++) {
+        for (int j = 0; j < 240; j++) {
+            draw_pixel(i, j, RGB(0, 0, 0));
+        }
+    }
 
-    // Clear the entire VGA buffer area by writing the value 0 (=black)
-    for (int i = 0; i < 320 * 240; i++)
-        VGA[i] = 0;
-
-    // Draw five rows of white pixels (remember that screen is 320 pixels wide and the color 255 is white)
-    for (int i = 0; i < 320 * 120; i++)
-        VGA[i] = 255;
-
-    // Enter a forever loop
     while (1) {
+        for (int i = 0; i < 320; i++) {
+            for (int j = 0; j < 240; j++) {
+                draw_pixel(i, j, RGB(i, j, i + j));
+                delay(1);
+            }
+        }
     }
 }

@@ -1,9 +1,16 @@
 #include "movement.h"
-
+#include "rng.h"
 #include "game.h"
 #include "graphics.h"
 
 int active_cells[4] = {0};
+
+void spawn_active() {
+    active_cells[0] = 2;
+    active_cells[1] = 3;
+    active_cells[2] = 4;
+    active_cells[3] = 14;
+}
 
 int is_occupied(int pos) {
     if (cells[pos].color != RGB(7, 7, 0))

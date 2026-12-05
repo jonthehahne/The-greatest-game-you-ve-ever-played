@@ -12,7 +12,7 @@ void handle_interrupt(unsigned _irq) {}
 
 int main() {
     joy_init();
-    rng_wait_for_start();  // can now use: while (!(joy_read() & JOY_MID)) { rng_pos++ ... }
+    rng_wait_for_start();
     initialize_gamestate();
 
     int ticks = 0;

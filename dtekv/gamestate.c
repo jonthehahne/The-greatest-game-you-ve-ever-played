@@ -29,21 +29,21 @@ int is_occupied(int pos) {
 
 int is_down_legal() {
     for (int i = 0; i<4; i++)
-        if (is_occupied(active_cells[i] + 10) == 1 || active_cells[i] > 229)
+        if (active_cells[i] > 229 || is_occupied(active_cells[i] + 10) == 1)
             return 0;
     return 1;
 }
 
 int is_right_legal() {
     for (int i = 0; i<4; i++)
-        if (is_occupied(active_cells[i] + 1) == 1 || active_cells[i] % 10 == 9)
+        if (active_cells[i] % 10 == 9 || is_occupied(active_cells[i] + 1) == 1)
             return 0;
     return 1;
 }
 
 int is_left_legal() {
     for (int i = 0; i<4; i++)
-        if (is_occupied(active_cells[i] - 1) == 1 || active_cells[i] % 10 == 0)
+        if (active_cells[i] % 10 == 0 || is_occupied(active_cells[i] - 1) == 1)
             return 0;
     return 1;
 }

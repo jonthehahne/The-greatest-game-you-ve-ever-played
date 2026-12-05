@@ -1,6 +1,7 @@
 #include "game.h"
 
 #include "graphics.h"
+#include "pieces.h"
 
 struct Cell cells[CELLS];
 
@@ -10,6 +11,8 @@ void initialize_gamestate() {
 
     for (int i = 0; i < CELLS; i++)
         cells[i].color = RGB(7, 7, 0);
+
+    create_j(0, 0, RGB(0, 0, 3));
 }
 
 void draw_cell(int cell_id, unsigned char color) {

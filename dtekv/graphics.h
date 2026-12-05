@@ -6,3 +6,5 @@
 
 void draw_pixel(int x, int y, unsigned char color);
 void draw_rect(int x, int y, int w, int h, unsigned char color);
+
+static const unsigned char BORDER_COLOR = RGB(4, 4, 0);

@@ -5,7 +5,12 @@
 // px 0-240   (HEIGHT = 240px)
 // Cells: 10x10 px
 
-// color (7,7,0) (yellow) means empty
+#define CELL_SIZE 10
+#define BOARD_X 110
+#define BOARD_Y 0
+#define BOARD_COLS 10
+#define BOARD_ROWS 24
+
 struct Cell {
     unsigned char color;
 };

@@ -7,7 +7,10 @@ struct Cell cells[CELLS];
 
 void initialize_gamestate() {
     // Clear entire screen
-    draw_rect(0, 0, 320, 240, RGB(0, 0, 0));
+    draw_rect(0, 0, VGA_WIDTH, VGA_HEIGHT, RGB(0, 0, 0));
+
+    // Cell borders get drawn by filling the screen and then only filling parts of the cells
+    draw_rect(BOARD_X, BOARD_Y, BOARD_COLS * CELL_SIZE, BOARD_ROWS * CELL_SIZE, BORDER_COLOR);
 
     for (int i = 0; i < CELLS; i++)
         cells[i].color = RGB(7, 7, 0);
@@ -16,13 +19,14 @@ void initialize_gamestate() {
 }
 
 void draw_cell(int cell_id, unsigned char color) {
-    int cell_x = cell_id % 10;
-    int cell_y = cell_id / 10;
+    int cell_x = cell_id % BOARD_COLS;
+    int cell_y = cell_id / BOARD_COLS;
 
-    int x = 110 + 10 * cell_x;
-    int y = 0 + 10 * cell_y;
+    int x = BOARD_X + CELL_SIZE * cell_x;
+    int y = BOARD_Y + CELL_SIZE * cell_y;
 
-    draw_rect(x, y, 10, 10, color);
+    // Only the fill, inset by 1 px so the background shows through as the border
+    draw_rect(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, color);
 }
 
 void draw_curr_state() {

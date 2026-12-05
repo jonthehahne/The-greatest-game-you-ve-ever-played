@@ -5,3 +5,4 @@
 #define VGA_HEIGHT 240
 
 void draw_pixel(int x, int y, unsigned char color);
+void draw_rect(int x, int y, int w, int h, unsigned char color);

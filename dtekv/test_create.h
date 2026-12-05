@@ -7,4 +7,3 @@ void create_j(int x, int y, unsigned char color);
 void create_l(int x, int y, unsigned char color);
 void create_z(int x, int y, unsigned char color);
 void create_s(int x, int y, unsigned char color);
-

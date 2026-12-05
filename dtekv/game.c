@@ -1,10 +1,15 @@
 #include "game.h"
 
 #include "graphics.h"
-#include "movement.h"
-#include "pieces.h"
+// #include "movement.h"
+// #include "spawning.h"
+
+//testing/hardcoded scenarios
+#include "test_create.h"
 
 struct Cell cells[CELLS];
+
+int active_cells[4] = {0};
 
 void initialize_gamestate() {
     // Clear entire screen
@@ -16,8 +21,6 @@ void initialize_gamestate() {
     for (int i = 0; i < CELLS; i++)
         cells[i].color = RGB(7, 7, 0);
     create_j(0, 0, PIECE_COLORS[0]);
-
-    spawn_active();
 }
 
 void draw_cell(int cell_id, unsigned char color) {

@@ -17,5 +17,7 @@ struct Cell {
 
 extern struct Cell cells[CELLS];
 
+extern int active_cells[4];
+
 void initialize_gamestate();
 void draw_curr_state();

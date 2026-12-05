@@ -33,10 +33,10 @@ void create_o(int x, int y, unsigned char color) {
 }
 
 void create_j(int x, int y, unsigned char color) {
-    fill_cell(x+1,y, color);
-    fill_cell(x+1,y+1, color);
-    fill_cell(x+1,y+2, color);
-    fill_cell(x,y+2, color);
+    fill_cell(x+1, y, color);
+    fill_cell(x+1, y+1, color);
+    fill_cell(x+1, y+2, color);
+    fill_cell(x, y+2, color);
 }
 
 void create_l(int x, int y, unsigned char color) {
@@ -54,8 +54,8 @@ void create_z(int x, int y, unsigned char color) {
 }
 
 void create_s(int x, int y, unsigned char color) {
-    fill_cell(x+1,y, color);
-    fill_cell(x+2,y, color);
-    fill_cell(x,y+1, color);
-    fill_cell(x+1,y+1, color);
+    fill_cell(x+1, y, color);
+    fill_cell(x+2, y, color);
+    fill_cell(x, y+1, color);
+    fill_cell(x+1, y+1, color);
 }

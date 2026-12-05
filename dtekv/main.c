@@ -1,15 +1,16 @@
 #include "game.h"
 #include "graphics.h"
 #include "joystick.h"
-#include "rng.h"
 #include "movement.h"
+#include "piece-logic.h"
+#include "rng.h"
 extern void delay(int);
 
 // Empty interrupt handler
 void handle_interrupt(unsigned _irq) {}
 
 #define POLL_MS 20
-#define GRAVITY_TICKS 25  // 25 * 20 ms = one drop every 500 ms
+#define GRAVITY_TICKS 15  // 25 * 20 ms = one drop every 500 ms
 
 int main() {
     joy_init();
@@ -28,8 +29,8 @@ int main() {
         int limit = (joy_read() & JOY_DOWN) ? 2 : GRAVITY_TICKS;  // holding down = fast drop
         if (ticks >= limit) {
             ticks = 0;
-            //    if (!try_move(0, 1))
-            //          lock_piece_and_spawn();
+
+            if (soft_drop() == 0) convert_active();
         }
 
         draw_curr_state();

@@ -1,5 +1,5 @@
 #include "movement.h"
-#include "rng.h"
+
 #include "game.h"
 #include "graphics.h"
 
@@ -39,10 +39,14 @@ int is_left_legal() {
     return 1;
 }
 
-void soft_drop() {
-    if (is_down_legal() == 1)
+int soft_drop() {
+    if (is_down_legal() == 1) {
         for (int i = 0; i < 4; i++)
             active_cells[i] = active_cells[i] + 10;
+        return 1;
+    }
+
+    return 0;
 }
 
 void move_right() {

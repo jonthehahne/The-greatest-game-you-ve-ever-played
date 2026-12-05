@@ -8,3 +8,15 @@ void draw_pixel(int x, int y, unsigned char color);
 void draw_rect(int x, int y, int w, int h, unsigned char color);
 
 static const unsigned char BORDER_COLOR = RGB(4, 4, 0);
+
+static const unsigned char PIECE_COLORS[10] = {
+    RGB(7, 0, 0),  // red
+    RGB(7, 0, 3),  // magenta
+    RGB(4, 0, 3),  // purple
+    RGB(0, 0, 3),  // blue
+    RGB(0, 1, 2),  // navy
+    RGB(0, 4, 2),  // teal
+    RGB(0, 3, 0),  // green
+    RGB(3, 1, 0),  // brown
+    RGB(2, 2, 1),  // grey
+};

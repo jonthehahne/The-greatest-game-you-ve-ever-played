@@ -2,6 +2,7 @@
 #include "graphics.h"
 #include "joystick.h"
 #include "rng.h"
+#include "movement.h"
 extern void delay(int);
 
 // Empty interrupt handler
@@ -19,8 +20,8 @@ int main() {
     while (1) {
         unsigned int p = joy_pressed();
 
-        // if (p & JOY_LEFT) move(-1, 0);
-        // if (p & JOY_RIGHT) move(1, 0);
+        if (p & JOY_LEFT) move_left();
+        if (p & JOY_RIGHT) move_right();
         // if (p & (JOY_UP | JOY_MID)) rotate();
 
         ticks++;

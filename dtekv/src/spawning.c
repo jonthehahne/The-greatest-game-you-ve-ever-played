@@ -50,11 +50,32 @@ void spawn_s(int pos) {
 }
 
 void spawn_piece(int p) {
-    if (p == 0) {spawn_t(3); enum Piece active_piece = T;}
-    if (p == 1) {spawn_i(3); enum Piece active_piece = I;}
-    if (p == 2) {spawn_o(4); enum Piece active_piece = O;}
-    if (p == 3) {spawn_j(3); enum Piece active_piece = J;}
-    if (p == 4) {spawn_l(3); enum Piece active_piece = L;}
-    if (p == 5) {spawn_z(3); enum Piece active_piece = Z;}
-    if (p == 6) {spawn_s(3); enum Piece active_piece = S;}
+    if (p == 0) {
+        spawn_t(3);
+        active_piece = T;
+    }
+    if (p == 1) {
+        spawn_i(3);
+        active_piece = I;
+    }
+    if (p == 2) {
+        spawn_o(4);
+        active_piece = O;
+    }
+    if (p == 3) {
+        spawn_j(3);
+        active_piece = J;
+    }
+    if (p == 4) {
+        spawn_l(3);
+        active_piece = L;
+    }
+    if (p == 5) {
+        spawn_z(3);
+        active_piece = Z;
+    }
+    if (p == 6) {
+        spawn_s(3);
+        active_piece = S;
+    }
 }

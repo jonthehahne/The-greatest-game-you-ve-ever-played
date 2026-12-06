@@ -1,11 +1,6 @@
-#include "game.h"
 #include "game-logic.h"
+#include "game.h"
 #include "movement.h"
-
-
-
-
-//math
 
 int get_x(int pos) {
     return pos % BOARD_COLS;
@@ -21,12 +16,17 @@ int get_pos(int x, int y) {
 
 int get_leftmost() {
     int leftmost = BOARD_COLS;
-    for (int i = 0; i < 4; i++) if (get_x(active_cells[i]) < leftmost) leftmost = get_x(active_cells[i]);
+    for (int i = 0; i < 4; i++)
+        if (get_x(active_cells[i]) < leftmost) leftmost = get_x(active_cells[i]);
+    return leftmost;
 }
 
 int get_highest() {
     int highest = BOARD_ROWS;
-    for (int i = 0; i < 4; i++) if (get_y(active_cells[i]) < highest) highest = get_y(active_cells[i]);
+    for (int i = 0; i < 4; i++)
+        if (get_y(active_cells[i]) < highest) highest = get_y(active_cells[i]);
+
+    return highest;
 }
 
 int get_offset() {
@@ -36,24 +36,27 @@ int get_offset() {
 void rotate_left() {
     int bounding_box = 0;
     switch (active_piece) {
-        case I: bounding_box = 3; break;
-        case O: bounding_box = 1; break;
-        default: bounding_box = 2; break;
+        case I:
+            bounding_box = 4;
+            break;
+        case O:
+            bounding_box = 2;
+            break;
+        default:
+            bounding_box = 3;
+            break;
     }
+    int offset = get_offset();
     for (int i = 0; i < 4; i++) {
-        int offset = get_offset();
         int box = active_cells[i] - offset;
         box = get_pos(
-            bounding_box - 1 - get_y(box), get_x(box)
-        );
+            bounding_box - 1 - get_y(box), get_x(box));
         active_cells[i] = box + offset;
     }
 }
 
 void rotate_right() {
-    
 }
-
 
 void rotate(int dir) {
     if (dir == 0) rotate_left();

@@ -76,6 +76,29 @@ void set_board_displays(int value) {
     }
 }
 
+// bit 1
+// score % 2
+// bit 2
+// score / 2 % 2
+// bit 3
+// score / 4 % 2
+// etc
+// bit n
+// score / 2^n % 2
+void draw_score() {
+    int start_x = BOARD_X * 2 + CELL_SIZE;
+    int start_y = CELL_SIZE;
+
+    for (int i = 0; i < 20; i++) {
+        int is_bit_lit = (score / tothepowof(2, i)) % 2;
+        unsigned char bit_color = RGB(7, 7, 3 - 3 * is_bit_lit);  // yellow if lit, white if not
+
+        draw_rect(start_x, start_y + (CELL_SIZE + 1) * i, CELL_SIZE, CELL_SIZE, bit_color);
+    }
+
+    set_board_displays(score);
+}
+
 void initialize_gamestate() {
     // Clear entire screen
     draw_rect(0, 0, VGA_WIDTH, VGA_HEIGHT, RGB(0, 0, 0));
@@ -104,29 +127,6 @@ void draw_cell(int cell_id, unsigned char color) {
 
     // Only the fill, inset by 1 px so the background shows through as the border
     draw_rect(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, color);
-}
-
-// bit 1
-// score % 2
-// bit 2
-// score / 2 % 2
-// bit 3
-// score / 4 % 2
-// etc
-// bit n
-// score / 2^n % 2
-void draw_score() {
-    int start_x = BOARD_X * 2 + CELL_SIZE;
-    int start_y = CELL_SIZE;
-
-    for (int i = 0; i < 20; i++) {
-        int is_bit_lit = (score / tothepowof(2, i)) % 2;
-        unsigned char bit_color = RGB(7, 7, 3 - 3 * is_bit_lit);  // yellow if lit, white if not
-
-        draw_rect(start_x, start_y + (CELL_SIZE + 1) * i, CELL_SIZE, CELL_SIZE, bit_color);
-    }
-
-    set_board_displays(score);
 }
 
 void draw_curr_state() {

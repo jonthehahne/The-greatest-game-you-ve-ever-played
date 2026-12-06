@@ -89,6 +89,7 @@ void initialize_gamestate() {
     for (int i = 0; i < CELLS; i++) cells[i].color = BG_COLOR;
 
     reset_difficulty();
+    draw_score();
 
     active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
     spawn_piece(rng_range(7));

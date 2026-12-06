@@ -1,81 +1,82 @@
 #include "game.h"
+#include "pieces.h"
 
 void spawn_t(int pos) {
-    active_cells[0] = pos + 1;
-    active_cells[1] = pos + BOARD_COLS;
-    active_cells[2] = pos + 1 + BOARD_COLS;
-    active_cells[3] = pos + 2 + BOARD_COLS;
+    active_piece.cell[0] = pos + 1;
+    active_piece.cell[1] = pos + BOARD_COLS;
+    active_piece.cell[2] = pos + 1 + BOARD_COLS;
+    active_piece.cell[3] = pos + 2 + BOARD_COLS;
 }
 
 void spawn_i(int pos) {
-    active_cells[0] = pos;
-    active_cells[1] = pos + BOARD_COLS;
-    active_cells[2] = pos + BOARD_COLS * 2;
-    active_cells[3] = pos + BOARD_COLS * 3;
+    active_piece.cell[0] = pos;
+    active_piece.cell[1] = pos + BOARD_COLS;
+    active_piece.cell[2] = pos + BOARD_COLS * 2;
+    active_piece.cell[3] = pos + BOARD_COLS * 3;
 }
 
 void spawn_o(int pos) {
-    active_cells[0] = pos;
-    active_cells[1] = pos + 1;
-    active_cells[2] = pos + BOARD_COLS;
-    active_cells[3] = pos + 1 + BOARD_COLS;
+    active_piece.cell[0] = pos;
+    active_piece.cell[1] = pos + 1;
+    active_piece.cell[2] = pos + BOARD_COLS;
+    active_piece.cell[3] = pos + 1 + BOARD_COLS;
 }
 
 void spawn_j(int pos) {
-    active_cells[0] = pos + 1;
-    active_cells[1] = pos + 1 + BOARD_COLS;
-    active_cells[2] = pos + BOARD_COLS * 2;
-    active_cells[3] = pos + 1 + BOARD_COLS * 2;
+    active_piece.cell[0] = pos + 1;
+    active_piece.cell[1] = pos + 1 + BOARD_COLS;
+    active_piece.cell[2] = pos + BOARD_COLS * 2;
+    active_piece.cell[3] = pos + 1 + BOARD_COLS * 2;
 }
 
 void spawn_l(int pos) {
-    active_cells[0] = pos;
-    active_cells[1] = pos + BOARD_COLS;
-    active_cells[2] = pos + BOARD_COLS * 2;
-    active_cells[3] = pos + 1 + BOARD_COLS * 2;
+    active_piece.cell[0] = pos;
+    active_piece.cell[1] = pos + BOARD_COLS;
+    active_piece.cell[2] = pos + BOARD_COLS * 2;
+    active_piece.cell[3] = pos + 1 + BOARD_COLS * 2;
 }
 
 void spawn_z(int pos) {
-    active_cells[0] = pos;
-    active_cells[1] = pos + 1;
-    active_cells[2] = pos + 1 + BOARD_COLS;
-    active_cells[3] = pos + 2 + BOARD_COLS;
+    active_piece.cell[0] = pos;
+    active_piece.cell[1] = pos + 1;
+    active_piece.cell[2] = pos + 1 + BOARD_COLS;
+    active_piece.cell[3] = pos + 2 + BOARD_COLS;
 }
 
 void spawn_s(int pos) {
-    active_cells[0] = pos + 1;
-    active_cells[1] = pos + 2;
-    active_cells[2] = pos + BOARD_COLS;
-    active_cells[3] = pos + 1 + BOARD_COLS;
+    active_piece.cell[0] = pos + 1;
+    active_piece.cell[1] = pos + 2;
+    active_piece.cell[2] = pos + BOARD_COLS;
+    active_piece.cell[3] = pos + 1 + BOARD_COLS;
 }
 
 void spawn_piece(int p) {
     if (p == 0) {
         spawn_t(3);
-        active_piece = T;
+        active_piece.piece = T;
     }
     if (p == 1) {
         spawn_i(3);
-        active_piece = I;
+        active_piece.piece = I;
     }
     if (p == 2) {
         spawn_o(4);
-        active_piece = O;
+        active_piece.piece = O;
     }
     if (p == 3) {
         spawn_j(3);
-        active_piece = J;
+        active_piece.piece = J;
     }
     if (p == 4) {
         spawn_l(3);
-        active_piece = L;
+        active_piece.piece = L;
     }
     if (p == 5) {
         spawn_z(3);
-        active_piece = Z;
+        active_piece.piece = Z;
     }
     if (p == 6) {
         spawn_s(3);
-        active_piece = S;
+        active_piece.piece = S;
     }
 }

@@ -1,4 +1,5 @@
 #include "game.h"
+#include "pieces.h"
 #include "graphics.h"
 
 #define START_TICKS 25
@@ -31,8 +32,8 @@ int is_occupied(int pos) {
 
 void piece_lock(unsigned char color) {
     for (int i = 0; i < 4; i++) {
-        cells[active_cells[i]].color = color;
-        active_cells[i] = CELLS;
+        cells[active_piece.cell[i]].color = color;
+        active_piece.cell[i] = CELLS;
     }
 }
 

@@ -18,23 +18,8 @@ struct Cell {
 };
 
 extern struct Cell cells[CELLS];
-extern int active_cells[4];
 extern int score;
-
-extern unsigned char active_piece_color;
-
-
-enum Piece {
-    T,
-    I,
-    O,
-    J,
-    L,
-    Z,
-    S
-};
-
-extern enum Piece active_piece;
+extern struct Piece active_piece;
 
 void initialize_gamestate();
 void draw_curr_state();

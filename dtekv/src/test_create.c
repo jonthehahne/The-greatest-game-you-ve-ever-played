@@ -1,3 +1,4 @@
+//Auth. Jonathan
 #include "game.h"
 #include "graphics.h"
 //Shapes: T I O J L Z S

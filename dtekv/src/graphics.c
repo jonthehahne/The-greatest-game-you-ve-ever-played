@@ -1,3 +1,4 @@
+//Auth. Cristopher
 #include "graphics.h"
 
 static volatile unsigned char* const VGA = (volatile unsigned char*)0x08000000;

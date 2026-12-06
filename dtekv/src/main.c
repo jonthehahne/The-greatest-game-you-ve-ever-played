@@ -1,8 +1,8 @@
+#include "game-logic.h"
 #include "game.h"
 #include "graphics.h"
 #include "joystick.h"
 #include "movement.h"
-#include "game-logic.h"
 #include "rng.h"
 extern void delay(int);
 
@@ -30,7 +30,7 @@ int main() {
         if (ticks >= limit) {
             ticks = 0;
 
-            if (soft_drop() == 0) piece_lock();
+            if (soft_drop() == 0) piece_lock(PIECE_COLORS[rng_range(8)]);
         }
 
         draw_curr_state();

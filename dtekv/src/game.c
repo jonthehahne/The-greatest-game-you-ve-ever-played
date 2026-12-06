@@ -19,7 +19,7 @@ void initialize_gamestate() {
     draw_rect(BOARD_X, BOARD_Y, BOARD_COLS * CELL_SIZE, BOARD_ROWS * CELL_SIZE, BORDER_COLOR);
 
     // DEATH CEILING
-    draw_rect(BOARD_X, BOARD_Y + 39, BOARD_COLS * CELL_SIZE, 1, RGB(7, 0, 0));
+    draw_rect(BOARD_X, BOARD_Y + CELL_SIZE * 4 - 1, BOARD_COLS * CELL_SIZE, 1, RGB(7, 0, 0));
 
     for (int i = 0; i < CELLS; i++)
         cells[i]

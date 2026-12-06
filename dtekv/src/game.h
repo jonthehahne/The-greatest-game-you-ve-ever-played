@@ -23,6 +23,19 @@ extern int score;
 
 extern unsigned char active_piece_color;
 
+
+enum Piece {
+    T,
+    I,
+    O,
+    J,
+    L,
+    Z,
+    S
+};
+
+extern enum Piece active_piece;
+
 void initialize_gamestate();
 void draw_curr_state();
 void game_loop();

@@ -48,3 +48,13 @@ void spawn_s(int pos) {
     active_cells[2] = pos + BOARD_COLS;
     active_cells[3] = pos + 1 + BOARD_COLS;
 }
+
+void spawn_piece(int p) {
+    if (p == 0) {spawn_t(3); enum Piece active_piece = T;}
+    if (p == 1) {spawn_i(3); enum Piece active_piece = I;}
+    if (p == 2) {spawn_o(4); enum Piece active_piece = O;}
+    if (p == 3) {spawn_j(3); enum Piece active_piece = J;}
+    if (p == 4) {spawn_l(3); enum Piece active_piece = L;}
+    if (p == 5) {spawn_z(3); enum Piece active_piece = Z;}
+    if (p == 6) {spawn_s(3); enum Piece active_piece = S;}
+}

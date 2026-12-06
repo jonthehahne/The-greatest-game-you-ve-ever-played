@@ -18,8 +18,12 @@ void initialize_gamestate() {
     // Cell borders get drawn by filling the screen and then only filling parts of the cells
     draw_rect(BOARD_X, BOARD_Y, BOARD_COLS * CELL_SIZE, BOARD_ROWS * CELL_SIZE, BORDER_COLOR);
 
+    // DEATH CEILING
+    draw_rect(BOARD_X, BOARD_Y + 39, BOARD_COLS * CELL_SIZE, 1, RGB(7, 0, 0));
+
     for (int i = 0; i < CELLS; i++)
-        cells[i].color = RGB(7, 7, 0);
+        cells[i]
+            .color = RGB(7, 7, 0);
 
     spawn_o(0);
 }
@@ -37,10 +41,16 @@ void draw_cell(int cell_id, unsigned char color) {
 
 void draw_curr_state() {
     for (int i = 0; i < CELLS; i++) {
+        int skip = 0;
+
+        for (int j = 0; j < 4; j++) {
+            draw_cell(active_cells[j], PIECE_COLORS[1]);
+            int active_id = active_cells[j];
+            if (active_id == i) skip = 1;
+        }
+
+        if (skip) continue;
+
         draw_cell(i, cells[i].color);
-        draw_cell(active_cells[0], PIECE_COLORS[1]);
-        draw_cell(active_cells[1], PIECE_COLORS[1]);
-        draw_cell(active_cells[2], PIECE_COLORS[1]);
-        draw_cell(active_cells[3], PIECE_COLORS[1]);
     }
 }

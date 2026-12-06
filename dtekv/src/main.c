@@ -26,10 +26,12 @@ int main() {
         // if (p & (JOY_UP | JOY_MID)) rotate();
 
         ticks++;
-        int limit = (joy_read() & JOY_DOWN) ? 2 : GRAVITY_TICKS;  // holding down = fast drop
+        int gravity = current_gravity_ticks();
+        int limit = (joy_read() & JOY_DOWN) ? 2 : gravity;
+        if (limit > gravity) limit = gravity;  // soft drop can't be slower than gravity
+
         if (ticks >= limit) {
             ticks = 0;
-
             game_loop();
         }
 

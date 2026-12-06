@@ -26,8 +26,6 @@ int tothepowof(int x, int y) {
     return product;
 }
 
-// display_number [0-6]
-// value [0-9]
 #define DISPLAY_REG 0x04000050
 void set_board_displays(int value) {
     int display_value = 0;
@@ -97,6 +95,8 @@ void initialize_gamestate() {
     draw_rect(BOARD_X, BOARD_Y + CELL_SIZE * 4 - 1, BOARD_COLS * CELL_SIZE, 1, RGB(7, 0, 0));
 
     for (int i = 0; i < CELLS; i++) cells[i].color = BG_COLOR;
+
+    reset_difficulty();
 
     active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
     spawn_piece(rng_range(7));

@@ -20,7 +20,6 @@ struct Cell {
 extern struct Cell cells[CELLS];
 extern int active_cells[4];
 extern int score;
-static int GRAVITY_TICKS = 15;
 
 extern unsigned char active_piece_color;
 

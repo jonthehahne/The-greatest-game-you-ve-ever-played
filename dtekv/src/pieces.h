@@ -19,3 +19,6 @@ struct Piece {
 };
 
 extern struct Piece active_piece;
+
+void to_local();
+void from_local();

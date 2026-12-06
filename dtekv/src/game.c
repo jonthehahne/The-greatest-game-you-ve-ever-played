@@ -2,7 +2,7 @@
 
 #include "graphics.h"
 // #include "movement.h"
-// #include "spawning.h"
+#include "spawning.h"
 
 // testing/hardcoded scenarios
 #include "test_create.h"
@@ -20,6 +20,8 @@ void initialize_gamestate() {
 
     for (int i = 0; i < CELLS; i++)
         cells[i].color = RGB(7, 7, 0);
+
+    spawn_o(0);
 }
 
 void draw_cell(int cell_id, unsigned char color) {
@@ -36,5 +38,9 @@ void draw_cell(int cell_id, unsigned char color) {
 void draw_curr_state() {
     for (int i = 0; i < CELLS; i++) {
         draw_cell(i, cells[i].color);
+        draw_cell(active_cells[0], PIECE_COLORS[1]);
+        draw_cell(active_cells[1], PIECE_COLORS[1]);
+        draw_cell(active_cells[2], PIECE_COLORS[1]);
+        draw_cell(active_cells[3], PIECE_COLORS[1]);
     }
 }

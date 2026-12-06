@@ -51,10 +51,9 @@ void spawn_s(int pos) {
 }
 
 void convert_local() {
-    for (int i = 0; i < 4; i++) {
-        active_piece.local_x[i] = active_piece.cell[i] % BOARD_COLS;
-        active_piece.local_y[i] = active_piece.cell[i] / BOARD_COLS;
-    }
+    active_piece.x_pos = 3;
+    active_piece.y_pos = 0;
+    to_local();
 }
 
 void spawn_piece(int p) {

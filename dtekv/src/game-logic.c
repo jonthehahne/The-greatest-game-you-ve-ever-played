@@ -28,6 +28,28 @@ void clear_row(int row) {
 }
 
 void clear_completed_rows() {
-    for (int row = 0; row < BOARD_ROWS; row++)
-        if (is_row_complete(row) == 1) clear_row(row);
+    int rows_cleared = 0;
+    for (int row = 0; row < BOARD_ROWS; row++) {
+        if (is_row_complete(row) == 1) {
+            clear_row(row);
+            rows_cleared++;
+        }
+    }
+
+    switch (rows_cleared) {
+        case 0:
+            break;
+        case 1:
+            score += 100;
+            break;
+        case 2:
+            score += 300;
+            break;
+        case 3:
+            score += 500;
+            break;
+        case 4:
+            score += 800;
+            break;
+    }
 }

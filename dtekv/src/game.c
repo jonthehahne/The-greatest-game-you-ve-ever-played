@@ -15,15 +15,7 @@ struct Cell cells[CELLS];
 int active_cells[4] = {0};
 unsigned char active_piece_color = '0';
 
-void spawn_piece(int p) {
-    if (p == 0) spawn_t(3);
-    if (p == 1) spawn_i(3);
-    if (p == 2) spawn_o(4);
-    if (p == 3) spawn_j(3);
-    if (p == 4) spawn_l(3);
-    if (p == 5) spawn_z(3);
-    if (p == 6) spawn_s(3);
-}
+enum Piece active_piece;
 
 void game_loop() {
     if (soft_drop() == 0) {

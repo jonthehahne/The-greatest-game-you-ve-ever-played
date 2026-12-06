@@ -25,6 +25,8 @@ int main() {
         if (!game_over) {
             if (p & JOY_LEFT) move_left();
             if (p & JOY_RIGHT) move_right();
+            if (p & JOY_MID) rotate_left();
+            if (p & JOY_UP) rotate_right();
         }
 
         // if (p & (JOY_UP | JOY_MID)) rotate_left();

@@ -116,6 +116,7 @@ void initialize_gamestate() {
     for (int i = 0; i < CELLS; i++) cells[i].color = BG_COLOR;
 
     game_over = 0;
+    score = 0;
     reset_difficulty();
     draw_score();
 

@@ -32,6 +32,9 @@ int is_occupied(int pos) {
 void piece_lock(unsigned char color) {
     for (int i = 0; i < 4; i++) {
         cells[active_cells[i]].color = color;
+        int cell_row = active_cells[i] / BOARD_COLS;
+        if (cell_row <= 3) game_over = 1;
+
         active_cells[i] = CELLS;
     }
 }

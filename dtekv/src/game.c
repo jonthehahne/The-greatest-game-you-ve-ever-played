@@ -14,6 +14,8 @@ struct Cell cells[CELLS];
 
 int active_cells[4] = {0};
 int score = 0;
+int game_over = 0;
+
 unsigned char active_piece_color = '0';
 
 enum Piece active_piece;
@@ -91,7 +93,13 @@ void draw_score() {
 
     for (int i = 0; i < 20; i++) {
         int is_bit_lit = (score / tothepowof(2, i)) % 2;
-        unsigned char bit_color = RGB(7, 7, 3 - 3 * is_bit_lit);  // yellow if lit, white if not
+
+        unsigned char bit_color;
+        if (!game_over) {
+            bit_color = RGB(7, 7, 3 - 3 * is_bit_lit);  // yellow if lit, white if not
+        } else {
+            bit_color = RGB(7, 0, 0);
+        }
 
         draw_rect(start_x, start_y + (CELL_SIZE + 1) * i, CELL_SIZE, CELL_SIZE, bit_color);
     }
@@ -111,6 +119,7 @@ void initialize_gamestate() {
 
     for (int i = 0; i < CELLS; i++) cells[i].color = BG_COLOR;
 
+    game_over = 0;
     reset_difficulty();
     draw_score();
 
@@ -151,6 +160,6 @@ void game_loop() {
         clear_completed_rows();
         draw_score();
         active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
-        spawn_piece(rng_range(7));
+        if (!game_over) spawn_piece(rng_range(7));
     }
 }

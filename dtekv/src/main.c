@@ -20,11 +20,14 @@ int main() {
     int ticks = 0;
     while (1) {
         unsigned int p = joy_pressed();
-
         if (p & JOY_RST) initialize_gamestate();
-        if (p & JOY_LEFT) move_left();
-        if (p & JOY_RIGHT) move_right();
-        if (p & (JOY_UP | JOY_MID)) rotate_left();
+
+        if (!game_over) {
+            if (p & JOY_LEFT) move_left();
+            if (p & JOY_RIGHT) move_right();
+        }
+
+        // if (p & (JOY_UP | JOY_MID)) rotate_left();
 
         ticks++;
         int gravity = current_gravity_ticks();
@@ -33,7 +36,12 @@ int main() {
 
         if (ticks >= limit) {
             ticks = 0;
-            game_loop();
+
+            if (!game_over) {
+                game_loop();
+            } else {
+                draw_score();
+            }
         }
 
         draw_curr_state();

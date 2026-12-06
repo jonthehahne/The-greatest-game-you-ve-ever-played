@@ -1,6 +1,28 @@
 #include "game.h"
 #include "graphics.h"
 
+#define START_TICKS 25
+#define MIN_TICKS 3
+#define LINES_PER_LEVEL 10
+
+int lines_cleared = 0;
+int level = 0;
+
+int current_gravity_ticks(void) {
+    int t = START_TICKS - level * 2;
+    return (t < MIN_TICKS) ? MIN_TICKS : t;
+}
+
+void add_cleared_lines(int n) {
+    lines_cleared += n;
+    level = lines_cleared / LINES_PER_LEVEL;
+}
+
+void reset_difficulty(void) {
+    lines_cleared = 0;
+    level = 0;
+}
+
 int is_occupied(int pos) {
     if (cells[pos].color != BG_COLOR)
         return 1;
@@ -28,6 +50,30 @@ void clear_row(int row) {
 }
 
 void clear_completed_rows() {
-    for (int row = 0; row < BOARD_ROWS; row++)
-        if (is_row_complete(row) == 1) clear_row(row);
+    int rows_cleared = 0;
+    for (int row = 0; row < BOARD_ROWS; row++) {
+        if (is_row_complete(row) == 1) {
+            clear_row(row);
+            rows_cleared++;
+        }
+    }
+
+    add_cleared_lines(rows_cleared);
+
+    switch (rows_cleared) {
+        case 0:
+            break;
+        case 1:
+            score += 100;
+            break;
+        case 2:
+            score += 300;
+            break;
+        case 3:
+            score += 500;
+            break;
+        case 4:
+            score += 800;
+            break;
+    }
 }

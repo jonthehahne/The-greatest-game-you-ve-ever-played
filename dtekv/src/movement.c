@@ -34,15 +34,17 @@ int soft_drop() {
 }
 
 void move_right() {
-    if (is_right_legal() == 1)
+    if (is_right_legal() == 1) {
         for (int i = 0; i < 4; i++)
             active_piece.cell[i] = active_piece.cell[i] + 1;
         active_piece.x_pos += 1;
+    }
 }
 
 void move_left() {
-    if (is_left_legal() == 1)
+    if (is_left_legal() == 1) {
         for (int i = 0; i < 4; i++)
             active_piece.cell[i] = active_piece.cell[i] - 1;
         active_piece.x_pos += -1;
+    }
 }

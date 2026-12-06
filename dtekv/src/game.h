@@ -19,7 +19,6 @@ struct Cell {
 
 extern struct Cell cells[CELLS];
 extern int score;
-extern struct Piece active_piece;
 
 void initialize_gamestate();
 void draw_curr_state();

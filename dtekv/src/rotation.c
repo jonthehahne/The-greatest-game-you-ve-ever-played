@@ -3,13 +3,17 @@
 #include "movement.h"
 #include "pieces.h"
 
-
 void rotate_right() {
     int box;
     switch (active_piece.piece) {
-        case I: box = 4; break;
-        case O: return;
-        default: box = 3; break;
+        case I:
+            box = 4;
+            break;
+        case O:
+            return;
+        default:
+            box = 3;
+            break;
     }
     int new_x[4];
     int new_y[4];

@@ -5,8 +5,8 @@
 #include "movement.h"
 #include "rng.h"
 // #include "movement.h"
-#include "spawning.h"
 #include "pieces.h"
+#include "spawning.h"
 
 // testing/hardcoded scenarios
 #include "test_create.h"
@@ -14,8 +14,6 @@
 struct Cell cells[CELLS];
 
 int score = 0;
-
-struct Piece active_piece;
 
 int tothepowof(int x, int y) {
     int product = 1;

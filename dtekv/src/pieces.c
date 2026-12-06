@@ -1,5 +1,8 @@
-#include "game.h"
 #include "pieces.h"
+
+#include "game.h"
+
+struct Piece active_piece;
 
 void to_local() {
     for (int i = 0; i < 4; i++) {

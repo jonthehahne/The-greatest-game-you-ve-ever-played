@@ -9,10 +9,10 @@ void spawn_t(int pos) {
 }
 
 void spawn_i(int pos) {
-    active_piece.cell[0] = pos;
-    active_piece.cell[1] = pos + BOARD_COLS;
-    active_piece.cell[2] = pos + BOARD_COLS * 2;
-    active_piece.cell[3] = pos + BOARD_COLS * 3;
+    active_piece.cell[0] = pos + 1;
+    active_piece.cell[1] = pos + 1 + BOARD_COLS;
+    active_piece.cell[2] = pos + 1 + BOARD_COLS * 2;
+    active_piece.cell[3] = pos + 1 + BOARD_COLS * 3;
 }
 
 void spawn_o(int pos) {
@@ -30,10 +30,10 @@ void spawn_j(int pos) {
 }
 
 void spawn_l(int pos) {
-    active_piece.cell[0] = pos;
-    active_piece.cell[1] = pos + BOARD_COLS;
-    active_piece.cell[2] = pos + BOARD_COLS * 2;
-    active_piece.cell[3] = pos + 1 + BOARD_COLS * 2;
+    active_piece.cell[0] = pos + 1;
+    active_piece.cell[1] = pos + 1 + BOARD_COLS;
+    active_piece.cell[2] = pos + 1 + BOARD_COLS * 2;
+    active_piece.cell[3] = pos + 2 + BOARD_COLS * 2;
 }
 
 void spawn_z(int pos) {

@@ -11,14 +11,17 @@ static unsigned char BORDER_COLOR = RGB(4, 4, 0);
 
 static unsigned char BG_COLOR = RGB(7, 7, 0);
 
-static const unsigned char PIECE_COLORS[9] = {
+static const unsigned char PIECE_COLORS[10] = {
     RGB(7, 0, 0),  // red
     RGB(7, 0, 3),  // magenta
     RGB(4, 0, 3),  // purple
-    RGB(0, 0, 3),  // blue
-    RGB(0, 1, 2),  // navy
+    RGB(0, 1, 2),  // blue
+    RGB(7, 3, 0),  // orange
     RGB(0, 4, 2),  // teal
     RGB(0, 3, 0),  // green
+    RGB(0, 7, 0),  // supah green
     RGB(3, 1, 0),  // brown
-    RGB(2, 2, 1),  // grey
+    RGB(7, 7, 3),  // white
 };
+
+static const int COLORS_AMOUNT = sizeof(PIECE_COLORS);

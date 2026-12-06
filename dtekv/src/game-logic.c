@@ -22,8 +22,8 @@ int is_row_complete(int row) {
 }
 
 void clear_row(int row) {
-    for (int i = row * BOARD_COLS - 1; i >= BOARD_COLS; i--)
-        cells[i].color = cells[i - BOARD_COLS].color; 
+    for (int i = row * BOARD_COLS + 9; i >= BOARD_COLS; i--)
+        cells[i].color = cells[i - BOARD_COLS].color;
     for (int x = 0; x < BOARD_COLS; x++) cells[x].color = BG_COLOR;
 }
 

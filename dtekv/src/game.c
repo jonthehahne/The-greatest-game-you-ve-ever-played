@@ -1,9 +1,9 @@
 #include "game.h"
+
 #include "game-logic.h"
+#include "graphics.h"
 #include "movement.h"
 #include "rng.h"
-
-#include "graphics.h"
 // #include "movement.h"
 #include "spawning.h"
 
@@ -13,19 +13,7 @@
 struct Cell cells[CELLS];
 
 int active_cells[4] = {0};
-
-// struct PieceColor active_piece_color = Pie RGB(0,0,3);
-
-
-// game loop
-void game_loop() {
-    if (soft_drop() == 0) {
-        piece_lock(active_piece_color);
-        clear_completed_rows();
-        active_piece_color = PIECE_COLORS[rng_range(9)];
-        spawn_piece(rng_range(7));
-    }
-}
+unsigned char active_piece_color = '0';
 
 void spawn_piece(int p) {
     if (p == 0) spawn_t(3);
@@ -37,6 +25,14 @@ void spawn_piece(int p) {
     if (p == 6) spawn_s(3);
 }
 
+void game_loop() {
+    if (soft_drop() == 0) {
+        piece_lock(active_piece_color);
+        clear_completed_rows();
+        active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
+        spawn_piece(rng_range(7));
+    }
+}
 
 void initialize_gamestate() {
     // Clear entire screen
@@ -45,20 +41,13 @@ void initialize_gamestate() {
     // Cell borders get drawn by filling the screen and then only filling parts of the cells
     draw_rect(BOARD_X, BOARD_Y, BOARD_COLS * CELL_SIZE, BOARD_ROWS * CELL_SIZE, BORDER_COLOR);
 
-    // PieceTracker
-    active_piece_color = PIECE_COLORS[rng_range(9)];
-    spawn_piece(rng_range(7));
-
-    for (int i = 0; i < CELLS; i++)
-        cells[i].color = BG_COLOR;
     // DEATH CEILING
     draw_rect(BOARD_X, BOARD_Y + CELL_SIZE * 4 - 1, BOARD_COLS * CELL_SIZE, 1, RGB(7, 0, 0));
 
-    for (int i = 0; i < CELLS; i++)
-        cells[i]
-            .color = RGB(7, 7, 0);
+    for (int i = 0; i < CELLS; i++) cells[i].color = BG_COLOR;
 
-    spawn_o(0);
+    active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
+    spawn_piece(rng_range(7));
 }
 
 void draw_cell(int cell_id, unsigned char color) {
@@ -77,7 +66,7 @@ void draw_curr_state() {
         int skip = 0;
 
         for (int j = 0; j < 4; j++) {
-            draw_cell(active_cells[j], PIECE_COLORS[1]);
+            draw_cell(active_cells[j], active_piece_color);
             int active_id = active_cells[j];
             if (active_id == i) skip = 1;
         }

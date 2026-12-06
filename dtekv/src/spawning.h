@@ -5,5 +5,4 @@ void spawn_j(int pos);
 void spawn_l(int pos);
 void spawn_z(int pos);
 void spawn_s(int pos);
-void spawn_piece(int p);
 

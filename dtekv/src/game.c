@@ -16,7 +16,73 @@ int active_cells[4] = {0};
 int score = 0;
 unsigned char active_piece_color = '0';
 
-enum Piece active_piece;
+int tothepowof(int x, int y) {
+    int product = 1;
+
+    for (int i = 0; i < y; i++) {
+        product *= x;
+    }
+
+    return product;
+}
+
+#define DISPLAY_REG 0x04000050
+void set_board_displays(int value) {
+    int display_value = 0;
+
+    for (int i = 0; i < 6; i++) {
+        volatile int* display_ptr = (volatile int*)(DISPLAY_REG + i * 0x10);
+        int digit = (value % tothepowof(10, i + 1)) / tothepowof(10, i);
+
+        switch (digit) {
+            case 0:
+                display_value = 192;
+                break;  // 11000000
+            case 1:
+                display_value = 249;
+                break;  // 11111001
+            case 2:
+                display_value = 164;
+                break;  // 10100100
+            case 3:
+                display_value = 176;
+                break;  // 10110000
+            case 4:
+                display_value = 153;
+                break;  // 10011001
+            case 5:
+                display_value = 146;
+                break;  // 10010010
+            case 6:
+                display_value = 130;
+                break;  // 10000010
+            case 7:
+                display_value = 248;
+                break;  // 11111000
+            case 8:
+                display_value = 128;
+                break;  // 10000000
+            case 9:
+                display_value = 152;
+                break;  // 10011000
+            default:
+                display_value = 255;
+                break;
+        };
+
+        *display_ptr = display_value;
+    }
+}
+
+void spawn_piece(int p) {
+    if (p == 0) spawn_t(3);
+    if (p == 1) spawn_i(3);
+    if (p == 2) spawn_o(4);
+    if (p == 3) spawn_j(3);
+    if (p == 4) spawn_l(3);
+    if (p == 5) spawn_z(3);
+    if (p == 6) spawn_s(3);
+}
 
 void initialize_gamestate() {
     // Clear entire screen

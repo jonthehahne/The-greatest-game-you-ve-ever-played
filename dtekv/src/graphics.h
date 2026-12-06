@@ -9,7 +9,7 @@ void draw_rect(int x, int y, int w, int h, unsigned char color);
 
 static const unsigned char BORDER_COLOR = RGB(4, 4, 0);
 
-static const unsigned char PIECE_COLORS[10] = {
+static const unsigned char PIECE_COLORS[9] = {
     RGB(7, 0, 0),  // red
     RGB(7, 0, 3),  // magenta
     RGB(4, 0, 3),  // purple

@@ -3,7 +3,7 @@
 #define GPIO_DATA (*(volatile unsigned int*)0x040000e0)
 #define GPIO_DIR (*(volatile unsigned int*)0x040000e4)
 
-#define JOY_MASK (JOY_LEFT | JOY_RIGHT | JOY_DOWN | JOY_UP | JOY_MID)
+#define JOY_MASK (JOY_LEFT | JOY_RIGHT | JOY_DOWN | JOY_UP | JOY_MID | JOY_RST)
 
 static unsigned int prev = 0;
 

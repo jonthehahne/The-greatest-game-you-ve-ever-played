@@ -10,7 +10,6 @@ extern void delay(int);
 void handle_interrupt(unsigned _irq) {}
 
 #define POLL_MS 20
-#define GRAVITY_TICKS 15  // 25 * 20 ms = one drop every 500 ms
 
 int main() {
     joy_init();
@@ -21,6 +20,7 @@ int main() {
     while (1) {
         unsigned int p = joy_pressed();
 
+        if (p & JOY_RST) initialize_gamestate();
         if (p & JOY_LEFT) move_left();
         if (p & JOY_RIGHT) move_right();
         // if (p & (JOY_UP | JOY_MID)) rotate();

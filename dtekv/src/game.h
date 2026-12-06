@@ -18,8 +18,8 @@ struct Cell {
 };
 
 extern struct Cell cells[CELLS];
-
 extern int active_cells[4];
+static int GRAVITY_TICKS = 15;
 
 void initialize_gamestate();
 void draw_curr_state();

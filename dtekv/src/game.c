@@ -16,52 +16,6 @@ int active_cells[4] = {0};
 int score = 0;
 unsigned char active_piece_color = '0';
 
-// display_number [0-6]
-// value [0-9]
-#define DISPLAY_REG 0x04000050
-void set_board_displays(int value) {
-    volatile int* display_ptr = (volatile int*)(DISPLAY_REG + (display_number * 0x10));
-    int display_value = 0;
-
-    switch (value) {
-        case 0:
-            display_value = 192;
-            break;  // 11000000
-        case 1:
-            display_value = 249;
-            break;  // 11111001
-        case 2:
-            display_value = 164;
-            break;  // 10100100
-        case 3:
-            display_value = 176;
-            break;  // 10110000
-        case 4:
-            display_value = 153;
-            break;  // 10011001
-        case 5:
-            display_value = 146;
-            break;  // 10010010
-        case 6:
-            display_value = 130;
-            break;  // 10000010
-        case 7:
-            display_value = 248;
-            break;  // 11111000
-        case 8:
-            display_value = 128;
-            break;  // 10000000
-        case 9:
-            display_value = 152;
-            break;  // 10011000
-        default:
-            display_value = 255;
-            break;
-    };
-
-    *display_ptr = display_value;
-}
-
 int tothepowof(int x, int y) {
     int product = 1;
 
@@ -70,6 +24,56 @@ int tothepowof(int x, int y) {
     }
 
     return product;
+}
+
+// display_number [0-6]
+// value [0-9]
+#define DISPLAY_REG 0x04000050
+void set_board_displays(int value) {
+    int display_value = 0;
+
+    for (int i = 0; i < 6; i++) {
+        volatile int* display_ptr = (volatile int*)(DISPLAY_REG + i * 0x10);
+        int digit = (value % tothepowof(10, i + 1)) / tothepowof(10, i);
+
+        switch (digit) {
+            case 0:
+                display_value = 192;
+                break;  // 11000000
+            case 1:
+                display_value = 249;
+                break;  // 11111001
+            case 2:
+                display_value = 164;
+                break;  // 10100100
+            case 3:
+                display_value = 176;
+                break;  // 10110000
+            case 4:
+                display_value = 153;
+                break;  // 10011001
+            case 5:
+                display_value = 146;
+                break;  // 10010010
+            case 6:
+                display_value = 130;
+                break;  // 10000010
+            case 7:
+                display_value = 248;
+                break;  // 11111000
+            case 8:
+                display_value = 128;
+                break;  // 10000000
+            case 9:
+                display_value = 152;
+                break;  // 10011000
+            default:
+                display_value = 255;
+                break;
+        };
+
+        *display_ptr = display_value;
+    }
 }
 
 void spawn_piece(int p) {
@@ -128,6 +132,8 @@ void draw_score() {
 
         draw_rect(start_x, start_y + (CELL_SIZE + 1) * i, CELL_SIZE, CELL_SIZE, bit_color);
     }
+
+    set_board_displays(score);
 }
 
 void draw_curr_state() {

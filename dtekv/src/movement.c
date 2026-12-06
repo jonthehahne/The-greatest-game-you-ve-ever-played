@@ -1,6 +1,8 @@
 #include "game-logic.h"
 #include "game.h"
 
+int piece_x, piece_y;
+
 int is_down_legal() {
     for (int i = 0; i < 4; i++)
         if (active_cells[i] > CELLS - 11 || is_occupied(active_cells[i] + BOARD_COLS) == 1)

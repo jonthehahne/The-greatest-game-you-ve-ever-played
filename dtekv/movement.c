@@ -1,30 +1,23 @@
 #include "game.h"
-#include "graphics.h"
-
-
-int is_occupied(int pos) {
-    if (cells[pos].color != RGB(7, 7, 0))
-        return 1;
-    return 0;
-}
+#include "game-logic.h"
 
 int is_down_legal() {
     for (int i = 0; i < 4; i++)
-        if (active_cells[i] > 229 || is_occupied(active_cells[i] + 10) == 1)
+        if (active_cells[i] > CELLS - 11 || is_occupied(active_cells[i] + BOARD_COLS) == 1)
             return 0;
     return 1;
 }
 
 int is_right_legal() {
     for (int i = 0; i < 4; i++)
-        if (active_cells[i] % 10 == 9 || is_occupied(active_cells[i] + 1) == 1)
+        if (active_cells[i] % BOARD_COLS == BOARD_COLS - 1 || is_occupied(active_cells[i] + 1) == 1)
             return 0;
     return 1;
 }
 
 int is_left_legal() {
     for (int i = 0; i < 4; i++)
-        if (active_cells[i] % 10 == 0 || is_occupied(active_cells[i] - 1) == 1)
+        if (active_cells[i] % BOARD_COLS == 0 || is_occupied(active_cells[i] - 1) == 1)
             return 0;
     return 1;
 }
@@ -32,7 +25,7 @@ int is_left_legal() {
 int soft_drop() {
     if (is_down_legal() == 1) {
         for (int i = 0; i < 4; i++)
-            active_cells[i] = active_cells[i] + 10;
+            active_cells[i] = active_cells[i] + BOARD_COLS;
         return 1;
     }
     return 0;

@@ -20,6 +20,8 @@ void initialize_gamestate() {
 
     for (int i = 0; i < CELLS; i++)
         cells[i].color = RGB(7, 7, 0);
+
+    //testing
     create_j(0, 0, PIECE_COLORS[0]);
 }
 

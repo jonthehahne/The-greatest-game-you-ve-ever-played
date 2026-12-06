@@ -1,14 +1,13 @@
 #include "game.h"
 #include "graphics.h"
 //Shapes: T I O J L Z S
-// Cells[240], 10 * 24
 
 void fill_cell(int x, int y, unsigned char color) {
-    cells[x + y * 10].color = color;
+    cells[x + y * BOARD_COLS].color = color;
 }
 
 void clear_cell(int x, int y) {
-    cells[x + y * 10].color = RGB(7,7,0);
+    cells[x + y * BOARD_COLS].color = RGB(7,7,0);
 }
 
 void create_t(int x, int y, unsigned char color) {

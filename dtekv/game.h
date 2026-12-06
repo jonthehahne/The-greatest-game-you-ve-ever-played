@@ -11,6 +11,8 @@
 #define BOARD_COLS 10
 #define BOARD_ROWS 24
 
+#define PIECE_LOCK_TIME 500
+
 struct Cell {
     unsigned char color;
 };

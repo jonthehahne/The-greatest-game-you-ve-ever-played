@@ -2,7 +2,7 @@
 #include "graphics.h"
 #include "joystick.h"
 #include "movement.h"
-#include "piece-logic.h"
+#include "game-logic.h"
 #include "rng.h"
 extern void delay(int);
 
@@ -30,7 +30,7 @@ int main() {
         if (ticks >= limit) {
             ticks = 0;
 
-            if (soft_drop() == 0) convert_active();
+            if (soft_drop() == 0) piece_lock();
         }
 
         draw_curr_state();

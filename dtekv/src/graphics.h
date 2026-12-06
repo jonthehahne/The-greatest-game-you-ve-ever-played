@@ -7,7 +7,9 @@
 void draw_pixel(int x, int y, unsigned char color);
 void draw_rect(int x, int y, int w, int h, unsigned char color);
 
-static const unsigned char BORDER_COLOR = RGB(4, 4, 0);
+static unsigned char BORDER_COLOR = RGB(4, 4, 0);
+
+static unsigned char BG_COLOR = RGB(7, 7, 0);
 
 static const unsigned char PIECE_COLORS[10] = {
     RGB(7, 0, 0),  // red

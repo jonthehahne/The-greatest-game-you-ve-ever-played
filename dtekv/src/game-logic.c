@@ -2,7 +2,7 @@
 #include "graphics.h"
 
 int is_occupied(int pos) {
-    if (cells[pos].color != RGB(7, 7, 0))
+    if (cells[pos].color != BG_COLOR)
         return 1;
     return 0;
 }
@@ -24,7 +24,7 @@ int is_row_complete(int row) {
 void clear_row(int row) {
     for (int i = row * BOARD_COLS - 1; i >= BOARD_COLS; i--)
         cells[i].color = cells[i - BOARD_COLS].color; 
-    for (int x = 0; x < BOARD_COLS; x++) cells[x].color = RGB(7,7,0);
+    for (int x = 0; x < BOARD_COLS; x++) cells[x].color = BG_COLOR;
 }
 
 void clear_completed_rows() {

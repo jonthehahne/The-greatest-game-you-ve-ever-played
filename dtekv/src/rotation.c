@@ -3,7 +3,7 @@
 #include "movement.h"
 #include "pieces.c"
 
-void rotate(int dir) {
-    if (dir == 0) rotate_left();
-    if (dir == 1) rotate_right();
-}
+// void rotate(int dir) {
+//     if (dir == 0) rotate_left();
+//     if (dir == 1) rotate_right();
+// }

@@ -30,7 +30,8 @@ int main() {
         if (ticks >= limit) {
             ticks = 0;
 
-            if (soft_drop() == 0) piece_lock(PIECE_COLORS[7]);
+            game_loop();
+            if (soft_drop() == 0) piece_lock(PIECE_COLORS[rng_range(8)]);
         }
 
         draw_curr_state();

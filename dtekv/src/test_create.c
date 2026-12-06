@@ -7,7 +7,7 @@ void fill_cell(int x, int y, unsigned char color) {
 }
 
 void clear_cell(int x, int y) {
-    cells[x + y * BOARD_COLS].color = RGB(7,7,0);
+    cells[x + y * BOARD_COLS].color = BG_COLOR;
 }
 
 void create_t(int x, int y, unsigned char color) {

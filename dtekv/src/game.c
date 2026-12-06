@@ -7,7 +7,7 @@
 // #include "movement.h"
 #include "spawning.h"
 
-//testing/hardcoded scenarios
+// testing/hardcoded scenarios
 #include "test_create.h"
 
 struct Cell cells[CELLS];
@@ -51,9 +51,14 @@ void initialize_gamestate() {
 
     for (int i = 0; i < CELLS; i++)
         cells[i].color = BG_COLOR;
+    // DEATH CEILING
+    draw_rect(BOARD_X, BOARD_Y + CELL_SIZE * 4 - 1, BOARD_COLS * CELL_SIZE, 1, RGB(7, 0, 0));
 
-    //testing
-    create_j(0, 0, PIECE_COLORS[0]);
+    for (int i = 0; i < CELLS; i++)
+        cells[i]
+            .color = RGB(7, 7, 0);
+
+    spawn_o(0);
 }
 
 void draw_cell(int cell_id, unsigned char color) {
@@ -69,10 +74,16 @@ void draw_cell(int cell_id, unsigned char color) {
 
 void draw_curr_state() {
     for (int i = 0; i < CELLS; i++) {
+        int skip = 0;
+
+        for (int j = 0; j < 4; j++) {
+            draw_cell(active_cells[j], PIECE_COLORS[1]);
+            int active_id = active_cells[j];
+            if (active_id == i) skip = 1;
+        }
+
+        if (skip) continue;
+
         draw_cell(i, cells[i].color);
-        draw_cell(active_cells[0], RGB(0, 0, 3));
-        draw_cell(active_cells[1], RGB(0, 0, 3));
-        draw_cell(active_cells[2], RGB(0, 0, 3));
-        draw_cell(active_cells[3], RGB(0, 0, 3));
     }
 }

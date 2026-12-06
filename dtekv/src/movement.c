@@ -1,5 +1,5 @@
-#include "game.h"
 #include "game-logic.h"
+#include "game.h"
 
 int is_down_legal() {
     for (int i = 0; i < 4; i++)

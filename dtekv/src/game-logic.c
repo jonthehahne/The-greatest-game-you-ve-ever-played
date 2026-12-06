@@ -8,15 +8,15 @@ int is_occupied(int pos) {
 }
 
 void piece_lock(unsigned char color) {
-    for (int i = 0; i<4; i++) {
+    for (int i = 0; i < 4; i++) {
         cells[active_cells[i]].color = color;
         active_cells[i] = CELLS;
     }
 }
 
 int is_row_complete(int row) {
-    for (int x = 0; x < BOARD_COLS; x++) 
-        if (is_occupied(x + row * BOARD_COLS) == 0) 
+    for (int x = 0; x < BOARD_COLS; x++)
+        if (is_occupied(x + row * BOARD_COLS) == 0)
             return 0;
     return 1;
 }
@@ -31,7 +31,3 @@ void clear_completed_rows() {
     for (int row = 0; row < BOARD_ROWS; row++)
         if (is_row_complete(row) == 1) clear_row(row);
 }
-
-
-
-

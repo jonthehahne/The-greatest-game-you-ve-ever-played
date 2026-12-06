@@ -11,7 +11,7 @@ static unsigned char BORDER_COLOR = RGB(4, 4, 0);
 
 static unsigned char BG_COLOR = RGB(7, 7, 0);
 
-static const unsigned char PIECE_COLORS[10] = {
+static const unsigned char PIECE_COLORS[9] = {
     RGB(7, 0, 0),  // red
     RGB(7, 0, 3),  // magenta
     RGB(4, 0, 3),  // purple

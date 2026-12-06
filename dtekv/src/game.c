@@ -155,12 +155,7 @@ void game_loop() {
         piece_lock(active_piece.color);
         clear_completed_rows();
         draw_score();
-<<<<<<< HEAD
-        active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
-        if (!game_over) spawn_piece(rng_range(7));
-=======
         active_piece.color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
-        spawn_piece(rng_range(7));
->>>>>>> killmeeeeee
+        if (!game_over) spawn_piece(rng_range(7));
     }
 }

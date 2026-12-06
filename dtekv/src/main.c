@@ -4,6 +4,7 @@
 #include "joystick.h"
 #include "movement.h"
 #include "rng.h"
+#include "rotation.h"
 extern void delay(int);
 
 // Empty interrupt handler
@@ -23,7 +24,7 @@ int main() {
         if (p & JOY_RST) initialize_gamestate();
         if (p & JOY_LEFT) move_left();
         if (p & JOY_RIGHT) move_right();
-        // if (p & (JOY_UP | JOY_MID)) rotate();
+        if (p & (JOY_UP | JOY_MID)) rotate_left();
 
         ticks++;
         int gravity = current_gravity_ticks();

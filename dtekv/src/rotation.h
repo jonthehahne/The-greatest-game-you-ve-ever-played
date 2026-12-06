@@ -1,1 +1,1 @@
-void rotate_left();
+void rotate_right();

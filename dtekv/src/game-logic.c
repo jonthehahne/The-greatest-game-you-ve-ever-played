@@ -1,4 +1,5 @@
 #include "game.h"
+#include "pieces.h"
 #include "graphics.h"
 
 #define START_TICKS 25

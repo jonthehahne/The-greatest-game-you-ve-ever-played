@@ -5,6 +5,7 @@
 #include "movement.h"
 #include "rng.h"
 // #include "movement.h"
+#include "pieces.h"
 #include "spawning.h"
 
 // testing/hardcoded scenarios
@@ -12,13 +13,8 @@
 
 struct Cell cells[CELLS];
 
-int active_cells[4] = {0};
 int score = 0;
 int game_over = 0;
-
-unsigned char active_piece_color = '0';
-
-enum Piece active_piece;
 
 int tothepowof(int x, int y) {
     int product = 1;
@@ -123,7 +119,7 @@ void initialize_gamestate() {
     reset_difficulty();
     draw_score();
 
-    active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
+    active_piece.color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
     spawn_piece(rng_range(7));
 }
 
@@ -143,8 +139,8 @@ void draw_curr_state() {
         int skip = 0;
 
         for (int j = 0; j < 4; j++) {
-            draw_cell(active_cells[j], active_piece_color);
-            int active_id = active_cells[j];
+            draw_cell(active_piece.cell[j], active_piece.color);
+            int active_id = active_piece.cell[j];
             if (active_id == i) skip = 1;
         }
 
@@ -156,10 +152,15 @@ void draw_curr_state() {
 
 void game_loop() {
     if (soft_drop() == 0) {
-        piece_lock(active_piece_color);
+        piece_lock(active_piece.color);
         clear_completed_rows();
         draw_score();
+<<<<<<< HEAD
         active_piece_color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
         if (!game_over) spawn_piece(rng_range(7));
+=======
+        active_piece.color = PIECE_COLORS[rng_range(COLORS_AMOUNT)];
+        spawn_piece(rng_range(7));
+>>>>>>> killmeeeeee
     }
 }

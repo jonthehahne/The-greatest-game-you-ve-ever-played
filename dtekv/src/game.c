@@ -163,7 +163,7 @@ void draw_cell(int cell_id, unsigned char color) {
     draw_rect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4, center);
     draw_rect(x + 1, y + 1, 1, CELL_SIZE - 2, side);
     draw_rect(x + 2 + CELL_SIZE - 2, y + 1, 1, CELL_SIZE - 2, side);
-    draw_rect(x + 1, y + 2 + CELL_SIZE - 2, CELL_SIZE - 2, 1, bottom);
+    draw_rect(x + 2, y + 2 + CELL_SIZE, CELL_SIZE - 4, 1, bottom);
 }
 
 void draw_curr_state() {

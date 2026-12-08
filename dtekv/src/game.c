@@ -125,6 +125,13 @@ void initialize_gamestate() {
     spawn_piece(rng_range(7));
 }
 
+unsigned char modify_rgb(unsigned char color, int r, int g, int b) {
+    int r_c = color >> 5;
+    int g_c = (color >> 2) & 7;
+    int b_c = color & 3;
+    return RGB(r_c + r, g_c + g, b_c + b);
+}
+
 void draw_cell(int cell_id, unsigned char color) {
     int cell_x = cell_id % BOARD_COLS;
     int cell_y = cell_id / BOARD_COLS;
@@ -133,7 +140,16 @@ void draw_cell(int cell_id, unsigned char color) {
     int y = BOARD_Y + CELL_SIZE * cell_y;
 
     // Only the fill, inset by 1 px so the background shows through as the border
-    draw_rect(x + 1, y + 1, CELL_SIZE - 2, CELL_SIZE - 2, color);
+    unsigned char top = modify_rgb(color, 1, 1, 1);
+    unsigned char center = modify_rgb(color, -1, -1, -1);
+    unsigned char side = color;
+    unsigned char bottom = modify_rgb(color, -2, -2, -2);
+
+    draw_rect(x + 2, y + 1, CELL_SIZE - 4, 1, top);
+    draw_rect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4, center);
+    draw_rect(x + 1, y + 1, 1, CELL_SIZE - 2, side);
+    draw_rect(x + 1 + CELL_SIZE - 2, y + 1, 1, CELL_SIZE - 2, side);
+    draw_rect(x + 1, y + 1 + CELL_SIZE - 2, CELL_SIZE - 2, 1, bottom);
 }
 
 void draw_curr_state() {

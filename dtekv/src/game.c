@@ -125,11 +125,25 @@ void initialize_gamestate() {
     spawn_piece(rng_range(7));
 }
 
+int max(int a, int b) {
+    if (a>=b) {
+        return a;
+    }
+    return b;
+}
+int min(int a, int b) {
+    if (a<=b) {
+        return a;
+    }
+    return b;
+}
+
 unsigned char modify_rgb(unsigned char color, int r, int g, int b) {
     int r_c = color >> 5;
     int g_c = (color >> 2) & 7;
     int b_c = color & 3;
-    return RGB(r_c + r, g_c + g, b_c + b);
+
+    return RGB(min(max(r_c + r, 0), 7), min(max(g_c + g, 0), 7), min(max(b_c + b, 0), 3));
 }
 
 void draw_cell(int cell_id, unsigned char color) {
@@ -148,8 +162,8 @@ void draw_cell(int cell_id, unsigned char color) {
     draw_rect(x + 2, y + 1, CELL_SIZE - 4, 1, top);
     draw_rect(x + 2, y + 2, CELL_SIZE - 4, CELL_SIZE - 4, center);
     draw_rect(x + 1, y + 1, 1, CELL_SIZE - 2, side);
-    draw_rect(x + 1 + CELL_SIZE - 2, y + 1, 1, CELL_SIZE - 2, side);
-    draw_rect(x + 1, y + 1 + CELL_SIZE - 2, CELL_SIZE - 2, 1, bottom);
+    draw_rect(x + 2 + CELL_SIZE - 2, y + 1, 1, CELL_SIZE - 2, side);
+    draw_rect(x + 1, y + 2 + CELL_SIZE - 2, CELL_SIZE - 2, 1, bottom);
 }
 
 void draw_curr_state() {
